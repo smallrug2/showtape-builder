@@ -33,6 +33,8 @@ import sys
 import wave
 from pathlib import Path
 
+__version__ = "1.1.0"
+
 FPS = 60
 SR = 22050
 MOUTH = {"BILLY": 0, "LOONEY": 1, "FATZ": 2, "DOOK": 3, "MITZI": 4}
@@ -281,6 +283,7 @@ def load_lines(path):
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description="Build/rechannel showtapes")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="Build .wav + .rshw from lines")
     b.add_argument("--lines", default="",
